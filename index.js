@@ -1,12 +1,20 @@
 // Package imports
-const express = require('express')
+const express = require('express');
 
-const app = express()
+// Server Setup
+const SERVER = express();
+const PORT = 2007;
+const HOSTNAME = '192.168.2.42';
 
-app.get('/', (req, res) => {
-    res.send('Hello, this is my CJ_SYSTEM_INTEGRATION server!') 
-})
+SERVER.listen(PORT, HOSTNAME, () => {
+    console.log(`Server is running at http://${HOSTNAME}:${PORT}`);
+});
 
-app.listen(1234, () => {
-    console.log('Server is running on http://localhost:1234')
-})
+// req = request, res = response
+SERVER.get('/', (req, res) => {
+    return res.json({
+        lname: 'Abellon',
+        fname: 'CJ Nickole',
+        mnitial: 'M'
+    });
+});
